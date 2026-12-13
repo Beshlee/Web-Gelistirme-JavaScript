@@ -6,7 +6,7 @@ Kitap ekleyebilir, listeleyebilir, güncelleyebilir ve silebilirsiniz. Veriler t
 
 > **Eğitim:** Web Geliştirme; JavaScript — Proje
 > **Hazırlayan:** Hüseyin Kaan Öztürk
-> **Canlı demo:** _Netlify linki buraya eklenecek_
+> **Canlı demo:** https://beshlee.github.io/Web-Gelistirme-JavaScript/
 
 ![Ana sayfa](docs/screenshots/ana-sayfa.png)
 
@@ -26,7 +26,7 @@ Ek olarak: yıldızlı puanlama, istatistik kartları (toplam, okunan, okunan sa
 - **React 19** (Vite ile kurulum)
 - **Tailwind CSS 4**
 - **LocalStorage** (özel `useLocalStorage` hook'u)
-- **Netlify** (yayınlama)
+- **GitHub Pages + GitHub Actions** (yayınlama; Netlify ayarı da hazır)
 
 ## Klasör Yapısı
 
@@ -63,12 +63,16 @@ npm run dev        # http://localhost:5173
 
 Üretim derlemesi: `npm run build` (çıktı `dist/` klasörüne yazılır).
 
-## Netlify ile Yayınlama
+## Yayınlama (GitHub Pages)
 
-1. Projeyi GitHub'a public repo olarak yükleyin.
-2. [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project** → GitHub reposunu seçin.
-3. Ayarlar `netlify.toml` dosyasından otomatik okunur (Build command: `npm run build`, Publish directory: `dist`).
-4. **Deploy** düğmesine basın ve verilen linki bu README'ye ekleyin.
+Site, `main` dalına yapılan her yüklemede `.github/workflows/deploy.yml` iş akışıyla
+otomatik derlenir ve GitHub Pages'te yayınlanır:
+**https://beshlee.github.io/Web-Gelistirme-JavaScript/**
+
+Kurulum (bir kez): GitHub'da repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Netlify'a yayınlamak isterseniz ayarlar `netlify.toml` dosyasında hazırdır
+(Build command: `npm run build`, Publish directory: `dist`).
 
 ## Proje Çıktıları
 
@@ -76,4 +80,4 @@ npm run dev        # http://localhost:5173
 - Tailwind CSS kütüphanesinin kurulumu ve kullanımı
 - React ile bileşen tabanlı geliştirme, state yönetimi ve özel hook yazımı
 - Ekle / Listele / Güncelle / Sil işlemlerinin tamamı
-- GitHub'a proje yükleme ve Netlify ile yayına alma
+- GitHub'a proje yükleme ve GitHub Actions ile otomatik yayına alma (GitHub Pages)
